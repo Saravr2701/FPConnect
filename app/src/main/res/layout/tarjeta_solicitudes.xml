@@ -176,8 +176,12 @@
     </LinearLayout>
 
     <Button
+        android:id="@+id/btnVerResultado"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
         android:text="Ver resultado de la solicitud"
-        android:backgroundTint="@color/fondo_botones"/>
+        android:backgroundTint="@color/fondo_botones"
+        android:visibility="gone" />
 </LinearLayout>
