@@ -2,6 +2,8 @@ package com.example.fpconnect
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.GridLayout
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -28,6 +30,34 @@ class estudiante_perfil : AppCompatActivity() {
         nombre.text = perfil.nombre
         estudios.text = perfil.estudios
         descripcion.text = perfil.descripcion
+
+
+        val habilidades = listOf(
+            "Java",
+            "Kotlin",
+            "SQL",
+            "HTML",
+            "CSS"
+        )
+
+        val contenedor = findViewById<GridLayout>(R.id.habilidades)
+        val tituloHab = findViewById<TextView>(R.id.tituloHab)
+
+        if (habilidades.isEmpty()) {
+            tituloHab.visibility = View.GONE
+            contenedor.visibility = View.GONE
+        } else {
+            for (habilidad in habilidades) {
+                val tarjeta = layoutInflater.inflate(
+                    R.layout.tarjeta_habilidad,
+                    contenedor,
+                    false
+                ) as TextView
+
+                tarjeta.text = habilidad
+                contenedor.addView(tarjeta)
+            }
+        }
 
         btnInicio.setOnClickListener {
             val intent = Intent(this, estudiante_inicio::class.java)

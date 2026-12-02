@@ -42,6 +42,7 @@
             android:layout_marginStart="16dp"
             android:text=""
             android:textSize="30sp"
+            android:textStyle="bold"
             android:textColor="#005590" />
 
     </LinearLayout>
@@ -53,8 +54,9 @@
         android:layout_marginTop="30dp"
         android:layout_marginHorizontal="24dp"
         android:text=""
-        android:textSize="25sp"
+        android:textSize="20sp"
         android:textColor="#0085EF"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/cabeceraPerfil"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -63,7 +65,7 @@
         android:id="@+id/descripcion"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="15dp"
         android:layout_marginHorizontal="24dp"
         android:text=""
         android:textSize="20sp"
@@ -71,4 +73,39 @@
         app:layout_constraintTop_toBottomOf="@id/estudios"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <LinearLayout
+        android:id="@+id/contenedorHabilidades"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="24dp"
+        android:padding="16dp"
+        android:orientation="vertical"
+        android:background="@drawable/fondo_habilidades"
+        app:layout_constraintTop_toBottomOf="@id/descripcion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tituloHab"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginBottom="15dp"
+            android:text="Habilidades"
+            android:textSize="20sp"
+            android:textColor="#005590"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/descripcion"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <GridLayout
+            android:id="@+id/habilidades"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="6" />
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
