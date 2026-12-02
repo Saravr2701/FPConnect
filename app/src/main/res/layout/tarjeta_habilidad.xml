@@ -9,4 +9,4 @@
     android:background="@drawable/fondo_habilidad"
     android:text="Java"
     android:textSize="14sp"
-    android:textColor="#005590" />
+    android:textColor="@color/texto_azul_oscuro" />

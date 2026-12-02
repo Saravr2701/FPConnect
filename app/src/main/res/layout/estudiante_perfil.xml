@@ -43,7 +43,7 @@
             android:text=""
             android:textSize="30sp"
             android:textStyle="bold"
-            android:textColor="#005590" />
+            android:textColor="@color/texto_azul_oscuro" />
 
     </LinearLayout>
 
@@ -55,7 +55,7 @@
         android:layout_marginHorizontal="24dp"
         android:text=""
         android:textSize="20sp"
-        android:textColor="#0085EF"
+        android:textColor="@color/texto_azul_claro"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/cabeceraPerfil"
         app:layout_constraintStart_toStartOf="parent"
