@@ -22,9 +22,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".empresa.EmpresaInicio" />
-        <activity android:name=".empresa.EmpresaPublicar" />
-        <activity android:name=".empresa.EmpresaCandidaturas" />
+        <activity
+            android:name=".empresa.EmpresaInicio"
+            android:exported="false" />
+
+        <activity
+            android:name=".empresa.EmpresaPublicar"
+            android:exported="false" />
+
+        <activity
+            android:name=".empresa.EmpresaCandidaturas"
+            android:exported="false" />
     </application>
 
 </manifest>

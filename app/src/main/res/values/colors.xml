@@ -1,25 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
 
-    <!-- Colores comunes de FPConnect -->
     <color name="fondo_botones">#579DE2</color>
-    <color name="fondo_azul_claro">#C3DEFF</color>
+    <color name="fondo_azul_claro">#BBDEEDFA</color>
 
-    <!-- Referencias a los colores comunes -->
-    <color name="azul_principal">@color/fondo_botones</color>
-    <color name="azul_claro">@color/fondo_azul_claro</color>
-
-    <!-- Colores secundarios -->
-    <color name="azul_oscuro">#1D4ED8</color>
     <color name="gris_texto">#64748B</color>
-    <color name="gris_borde">#DCE4EF</color>
 
-    <!-- Estados de las ofertas -->
-    <color name="texto_activa">#2563EB</color>
-    <color name="texto_pendiente">#C98900</color>
-    <color name="texto_finalizada">#2E7D32</color>
+    <color name="verde">#2E7D32</color>
+    <color name="naranja">#C98900</color>
+    <color name="rojo">#B91C1C</color>
 
 </resources>
