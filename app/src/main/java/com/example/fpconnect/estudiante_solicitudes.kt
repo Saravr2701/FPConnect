@@ -8,9 +8,14 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import java.net.URL
 
 class estudiante_solicitudes : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,25 +37,35 @@ class estudiante_solicitudes : AppCompatActivity() {
 
         val contenedor = findViewById<LinearLayout>(R.id.contenedorSolicitudes)
 
-        val solicitudes = listOf(
-            Solicitudes(
-                "Empresa de ejemplo",
-                "Desarrollador de aplicaciones",
-                "Prácticas de programación y desarrollo de aplicaciones.",
-                "EN_REVISION"
-            ),Solicitudes(
-                "Una empresa más de ejemplo",
-                "Desarrollador web",
-                "Prácticas de programación de páginas web.",
-                "RESUELTA"
-            ),
-            Solicitudes(
-                "Otra empresa de ejemplo",
-                "Técnico de soporte",
-                "Prácticas de mantenimiento de equipos informáticos.",
-                "ENVIADA"
-            )
-        )
+        Thread {
+            try {
+                val url = URL("http://127.0.0.1:8081/api/solicitudes")
+                val conexion = url.openConnection() as HttpURLConnection
+
+                conexion.connectTimeout = 15000
+                conexion.readTimeout = 15000
+
+                val respuesta = conexion.inputStream.bufferedReader()
+                    .use { it.readText() }
+
+                conexion.disconnect()
+
+                val datos = JSONArray(respuesta)
+
+                val solicitudes = (0 until datos.length()).map { i ->
+                    val dato = datos.getJSONObject(i)
+
+                    Solicitudes(
+                        dato.getString("empresa"),
+                        dato.getString("puesto"),
+                        dato.getString("descripcion"),
+                        dato.getString("estado"),
+                        dato.getString("resultado")
+                    )
+                }
+
+                runOnUiThread {
+                    contenedor.removeAllViews()
 
         for (solicitud in solicitudes) {
             val tarjeta = layoutInflater.inflate(R.layout.tarjeta_solicitudes, contenedor, false)
@@ -127,8 +142,43 @@ class estudiante_solicitudes : AppCompatActivity() {
                 btnVerResultado.visibility = View.GONE
             }
 
+
+            btnVerResultado.setOnClickListener {
+
+                val mensaje = when (solicitud.resultado) {
+                    "ACEPTADA" -> "¡Tu solicitud ha sido aceptada!"
+                    "RECHAZADA" -> "Tu solicitud ha sido rechazada."
+                    else -> "Todavía no hay un resultado."
+                }
+
+                val dialogo = AlertDialog.Builder(this)
+                    .setTitle("Resultado de la solicitud")
+                    .setMessage(mensaje)
+                    .setPositiveButton("Cerrar", null)
+                    .show()
+
+                dialogo.window?.setBackgroundDrawableResource(R.drawable.fondo_dialogo)
+
+                val boton = dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
+
+                boton.setTextColor(getColor(R.color.texto_azul_oscuro))
+            }
+
+
             contenedor.addView(tarjeta)
         }
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    Toast.makeText(
+                        this,
+                        "Error al cargar solicitudes: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }.start()
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.solicitudes)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -142,5 +192,6 @@ data class Solicitudes(
     val empresa: String,
     val puesto: String,
     val descripcion: String,
-    val estado: String
+    val estado: String,
+    val resultado: String
 )

@@ -2,12 +2,18 @@ package com.example.fpconnect
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import java.net.URL
 
 class estudiante_inicio : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,30 +35,63 @@ class estudiante_inicio : AppCompatActivity() {
 
         val contenedor = findViewById<LinearLayout>(R.id.contenedorOfertas)
 
-        val ofertas = listOf(
-            OfertaPracticas(
-                "Empresa de ejemplo",
-                "Desarrollador de aplicaciones",
-                "Prácticas de programación y desarrollo de aplicaciones."
-            ),
-            OfertaPracticas(
-                "Otra empresa de ejemplo",
-                "Técnico de soporte",
-                "Prácticas de mantenimiento de equipos informáticos."
-            )
-        )
+        Thread {
+            try {
+                val url = URL("http://127.0.0.1:8081/api/ofertas")
+                val conexion = url.openConnection() as HttpURLConnection
+                conexion.connectTimeout = 5000
+                conexion.readTimeout = 5000
 
-        for (oferta in ofertas) {
-            val tarjeta = layoutInflater.inflate(R.layout.tarjeta_oferta, contenedor, false)
-            val nombreEmpresa = tarjeta.findViewById<TextView>(R.id.nombreEmpresa)
-            val nombrePuesto = tarjeta.findViewById<TextView>(R.id.nombrePuesto)
-            val descripcionPuesto = tarjeta.findViewById<TextView>(R.id.descripcionPuesto)
+                val respuesta = conexion.inputStream.bufferedReader().use { it.readText() }
 
-            nombreEmpresa.text = oferta.empresa
-            nombrePuesto.text = oferta.puesto
-            descripcionPuesto.text = oferta.descripcion
-            contenedor.addView(tarjeta)
+                conexion.disconnect()
+
+                val ofertas = JSONArray(respuesta)
+
+                runOnUiThread {
+
+                    for (i in 0 until ofertas.length()) {
+                        val oferta = ofertas.getJSONObject(i)
+
+                        val tarjeta = layoutInflater.inflate(R.layout.tarjeta_oferta, contenedor, false)
+
+                        val nombreEmpresa = tarjeta.findViewById<TextView>(R.id.nombreEmpresa)
+                        val nombrePuesto = tarjeta.findViewById<TextView>(R.id.nombrePuesto)
+                        val descripcionPuesto = tarjeta.findViewById<TextView>(R.id.descripcionPuesto)
+
+                        nombreEmpresa.text = oferta.getString("empresa")
+                        nombrePuesto.text = oferta.getString("puesto")
+                        descripcionPuesto.text = oferta.getString("descripcion")
+
+
+                        val btnInscribirse = tarjeta.findViewById<Button>(R.id.btnInscribirse)
+
+                        btnInscribirse.setOnClickListener {
+                            val dialogo = AlertDialog.Builder(this)
+                                .setTitle("Inscripción realizada")
+                                .setMessage("¡Te has inscrito correctamente en la oferta!")
+                                .setPositiveButton("Cerrar", null)
+                                .show()
+
+                            dialogo.window?.setBackgroundDrawableResource(R.drawable.fondo_dialogo)
+
+                            dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
+                                .setTextColor(getColor(R.color.texto_azul_oscuro))
+                        }
+
+                        contenedor.addView(tarjeta)
+                    }
+                }
+
+            } catch (e: Exception) {
+            runOnUiThread {
+                val mensaje = TextView(this)
+                mensaje.text = "ERROR: ${e.message}"
+                mensaje.textSize = 18f
+                contenedor.addView(mensaje)
+            }
         }
+        }.start()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.inicio)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -61,9 +100,3 @@ class estudiante_inicio : AppCompatActivity() {
         }
     }
 }
-
-data class OfertaPracticas(
-    val empresa: String,
-    val puesto: String,
-    val descripcion: String
-)
